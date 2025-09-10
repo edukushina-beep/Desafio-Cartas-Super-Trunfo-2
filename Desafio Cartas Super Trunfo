@@ -1,0 +1,69 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+typedef struct {
+    char nome[30];
+    int velocidade;
+    int potencia;
+    int consumo;
+} Carta;
+
+void mostrarCarta(Carta c) {
+    printf("Nome: %s\n", c.nome);
+    printf("Velocidade: %d\n", c.velocidade);
+    printf("Potência: %d\n", c.potencia);
+    printf("Consumo: %d\n", c.consumo);
+}
+
+int main() {
+    srand(time(NULL));
+
+    Carta cartas[3] = {
+        {"Carro A", 220, 300, 10},
+        {"Carro B", 200, 280, 8},
+        {"Carro C", 240, 320, 12}
+    };
+
+    int jogador = rand() % 3;
+    int computador = rand() % 3;
+    while (computador == jogador) {
+        computador = rand() % 3;
+    }
+
+    printf("Sua carta:\n");
+    mostrarCarta(cartas[jogador]);
+
+    int escolha;
+    printf("\nEscolha o atributo para competir:\n");
+    printf("1 - Velocidade\n2 - Potência\n3 - Consumo (menor é melhor)\n");
+    scanf("%d", &escolha);
+
+    printf("\nCarta do computador:\n");
+    mostrarCarta(cartas[computador]);
+
+    int resultado = 0;
+    switch (escolha) {
+        case 1:
+            resultado = cartas[jogador].velocidade - cartas[computador].velocidade;
+            break;
+        case 2:
+            resultado = cartas[jogador].potencia - cartas[computador].potencia;
+            break;
+        case 3:
+            resultado = cartas[computador].consumo - cartas[jogador].consumo;
+            break;
+        default:
+            printf("Escolha inválida.\n");
+            return 1;
+    }
+
+    if (resultado > 0)
+        printf("\nVocê venceu!\n");
+    else if (resultado < 0)
+        printf("\nVocê perdeu!\n");
+    else
+        printf("\nEmpate!\n");
+
+    return 0;
+}
